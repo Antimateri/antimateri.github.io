@@ -168,7 +168,7 @@ More precisely, this are the information for interaction and observer cards in a
 
 ## Icon reference
 
-<embed src="/legend.pdf" type="application/pdf">
+<embed src="/legend.pdf" type="application/pdf"/>
 
 
 
