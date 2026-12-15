@@ -31,7 +31,7 @@ Now, you must be asking, "How do I get control of the computer?" By executing ca
 
 ## Components 
 
-The game only needs the following components: 30 decks, one for every different card, each deck containing 12 copies of a single card except for the "DOWNLOAD ROM" and "DOWNLOAD RAM" decks, which contain 24 and 8 extra copies respectively.
+The game only needs the following components: 30 decks, one for every different card, each deck containing 8 copies of a single card except for "DOWNLOAD ROM" (28 copies), "FLASH UPGRADES" (16 copies) and "DOWNLOAD RAM" (20 copies).
 
 ## Setup
 
@@ -41,7 +41,7 @@ Each player starts with 0 control and 1 queue, which starts empty.
 
 ### Recommended configurations
 
-EMERGENCY REBOOT and MULTITASKING are always recommended.
+EMERGENCY REBOOT is always recommended.
 
 For any game, at least one of this cards is recommended:
 - CACHE FETCH
@@ -49,7 +49,7 @@ For any game, at least one of this cards is recommended:
 - DEFRAGMENTER
 - BUFFER FLASH
 
-When using BRUTE FORCE, at least one of the following cards is recommended:
+When using BRUTE FORCE, MULTITASKING is recommended. and at least one of the following cards is recommended:
 - KILL PROCESS
 - SYSTEM CRASH
 
@@ -59,6 +59,7 @@ When using LOOPING DAEMON, at least one of the following cards is recommended:
 - OVERCLOCK
 - VOLTAGE TAP
 - RAM SIPHONING
+- MULTITASKING
 And at least one of the following cards are also recommended:
 - KILL PROCESS
 - SYSTEM CRASH
@@ -81,7 +82,7 @@ The game is a deckbuilder, as such the cards are the most essential part of the 
 
 Each card has the following information:
 - **Name**: On the top center, the name of the card.
-- **RAM**: On the top left (and the bottom right in the case of the interaction cards) the amount of RAM the card needs to be played (**executed**).
+- **RAM**: On the top left (and the bottom right in the case of the interaction cards) the amount of RAM the card needs to be played from the queue (**executed**).
 - **ROM**: On the top right, the amount of ROM required to obtain the card.
 - **Type**: The type of the card (ROM, Action, Interaction and Control. Mostly irrelevant during play).
 - **Queue**: The effect the card has when executed from a queue.
@@ -112,16 +113,25 @@ Now that we know what a card looks like is time for us to see what is this queue
 Every player has (at least) one queue that starts empty, when a player wants to execute a card they must put it in the back of one of their queues. The queue is a first-in-first-out structure, meaning that the first card in the queue is the first one to be executed. In other words, to execute the card in the back of the queue, a player must first execute all the cards in front of it. All cards added to a queue in any circumstance will be placed at the back of the queue.
 
 How do you execute a card? By discarding any number of cards in your hand you usually generate RAM which will execute all cards it can be used to fully pay for in the queue in order, until you reach a card that you cannot pay for or the queue becomes empty. When this happens all remaining RAM will be lost and all executed cards will go to the discard pile. You can think of the RAM as a monster that consumes as much as it can and then disappears, the moment it is generated it will execute all cards it can and then disappear.
-saw
+
 When a card is executed, its "Queue" effect is resolved in order from top to bottom, if an action in the card can not be resolved, any actions below it will not be resolved either. For example, the card "DYNAMIC ALGORITHM" has a "Queue" effect that gives you 20 control, but it also has a "ROM -3" effect. If you do not have enough ROM to pay for the "ROM -3" effect, you will not gain the 20 control.
 
-The process of, given some RAM, executing cards in the queue until it is no longer possible is called an "upload".
+The process of, given some RAM, executing cards in the queue until it is no longer possible is called an **upload**.
+
+### Zones of the game
+
+Cards can be in one of the following zones:
+- **Deck**: The cards that are in your deck, which you will draw from.
+- **Hand**: The cards that are in your hand, which you can use by discarding them or put into a queue.
+- **Queue**: The cards that are in your queues but have not yet been executed.
+- **Executed**: The cards that have been played this upload and have resolved or are being resolved, when they finish resolving they go to the discard pile.
+- **Discard pile**: The cards that have been executed or discarded, which will be shuffled into your deck when you need to draw cards and your deck is empty.
 
 ### Player Turns
 
-So, how does a player turn goes? At the beginning of a player's turn if any of their queues is not empty, the first card of all of their non-empty queues is executed for free as if the exact RAM needed to activate it had been generated (if the card were to generate RAM the following cards may be executed as per usual). Then the player can add any number of cards to one of their queues until their turn is over. At any point, during their turn or any other player's turn, they may discard any number of cards to use their actions, if they generate RAM with the discard, they may choose a queue to execute cards from. The turn ends when the player has no more cards in their hand or they choose to end their turn.
+So, how does a player turn goes? At the beginning of a player's turn if any of their queues is not empty, the first card of all of their non-empty queues is executed for free, in any order the player decides, as if the exact RAM needed to activate it had been generated (if the card were to generate RAM the following cards may be executed as per usual). Then the player can add any number of cards to one of their queues until their turn is over. At any point, during their turn or any other player's turn, they may discard any number of cards to use their actions, if they generate RAM with the discard, they may choose a queue to execute cards from. The turn ends when the player has no more cards in their hand or they choose to end their turn.
 
-At the end of the turn, the player can **import** (take from the deck) any number of cards with total ROM cost equal to or less than the amount of ROM they have obtained this turn. The imported cards go to the discard pile and any unused ROM of any player is lost.
+At the end of the turn, the player can **import** (add to their deck) any number of cards with total ROM cost equal to or less than the amount of ROM they have obtained this turn. The imported cards go to the discard pile and any unused ROM of any player is lost.
 
 Finally, the player draws or discards cards until they have 5 in their hand, shuffling their discard pile and drawing from it if their deck is empty and they need to draw cards.
 
@@ -129,17 +139,11 @@ Finally, the player draws or discards cards until they have 5 in their hand, shu
 
 This is the slightly technical part describing what it means to be able to use your cards at any moment.
 
-The game works with priority, meaning that the player whose turn it is has priority to do actions, after they perform an action (using a card or putting a card in the queue), any player in order can perform an action (using a card). There is no response window, meaning that if a player performs an action no player may act until the action is completely resolved.
+The game works with priority, meaning that the player whose turn it is has priority to do actions, after they perform an action (using a card or finish putting cards in their queue for now), any player in order can perform an action (using a card). There is no response window, meaning that if a player performs an action no player may act until the action is completely resolved.
 
 ### Example of a turn:
 
-Alice has just started the game and has 5 cards in her hand: 4 "DOWNLOAD ROM" and 1 "DOWNLOAD RAM". She puts the "DOWNLOAD RAM" card in her queue first and then 3 "DOWNLOAD ROM" cards.
-
-In that moment Bob discards a "DOWNLOAD ROM" card from his hand to generate 3 RAM, which he uses to execute a "TROJAN HORSE" card, which was the only card on his queue. This card gives him 5 RAM that is immediately lost due to the queue being empty, and is put at the end of Carol's queue due to its queue effect.
-
-Alice then discards her last "DOWNLOAD ROM" card to generate 3 RAM. She executes the "DOWNLOAD RAM" card for 1 RAM, which gives her 5 RAM so she has 7 RAM available. Because there is enough RAM available, she executes the first "DOWNLOAD ROM" card for 2 RAM, which gives her 1 ROM. She executes the second "DOWNLOAD ROM" card for 2 RAM, which gives her another ROM. Finally, she executes the last "DOWNLOAD ROM" card for 2 RAM, which gives her a third ROM. She has now executed all cards in her queue and has 1 RAM left which as the upload has ended are lost. 
-
-She decides to end her turn (as she doesn't have any more cards to discard or put into the queue) so she uses her 3 ROM to import a "TROJAN HORSE" which she takes from its deck and puts into her discard pile. She then has to draw 5 cards, but her deck only has 3 cards left, so she draws 3 cards, shuffles her discard pile and draws another 2 cards from it.
+TODO
 
 ## Ending the game
 
@@ -161,6 +165,10 @@ More precisely, this are the information for interaction and observer cards in a
 | 20 | Packet Sniffer | 7 | 4 | Observer | While this card is on the queue, whenever a card executed by an opponent draws one or more cards you draw 2 cards<br>Draw a card | Move a card from a queue you control up to 1 position back |
 | 21 | Import Hook | 7 | 4 | Observer | While this card is on the queue, whenever an opponent imports a card you may import a card costing at most the same ROM | Move a card from a queue you control one position back |
 | 23 | System Crash | 3 | 4 | Observer | Discard all cards from all queues, draw 2 cards for every card discarded this way | Put an interaction card into another player’s queue |
+
+## Icon reference
+
+<embed src="/legend.pdf" type="application/pdf">
 
 
 
