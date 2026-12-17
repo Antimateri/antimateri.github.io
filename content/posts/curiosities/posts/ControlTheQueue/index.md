@@ -92,7 +92,7 @@ In the case of the interaction cards, the "Queue"  effect is divided into two pa
 
 ### List of cards
 
-![List of cards]({{< fullimg "images/cards.webp" >)}})
+![List of cards]({{< fullimg "images/cards.webp" >}})
 
 The green cards represent the cards giving Memory (<img src="images/icons/Memory.png" alt="" style="height: 1em; vertical-align: middle;">), the black cards are the observers, cards that stay in the queue  and provide passive benefits. The purple cards are the control (<img src="images/icons/Control.png" alt="" style="height: 1em; vertical-align: middle;">) cards, which give you control (<img src="images/icons/Control.png" alt="" style="height: 1em; vertical-align: middle;">) over the computer and are meant to be the way the game ends. The blue cards are the action cards, which provide a one-time effect when executed. Finally, the red cards are the interaction cards, which can be sent to an opponent's queue  to disrupt their strategy and have different effects depending on whether they are in their owner's queue  or not.
 
