@@ -60,6 +60,7 @@ When using LOOPING DAEMON, at least one of the following cards is recommended:
 - VOLTAGE TAP
 - RAM SIPHONING
 - MULTITASKING
+
 And at least one of the following cards are also recommended:
 - KILL PROCESS
 - SYSTEM CRASH
@@ -81,6 +82,9 @@ The game is a deckbuilder, as such the cards are the most essential part of the 
 ### Structure of a card
 
 Each card has the following information:
+
+![card]({{< fullimg "images/card.webp" >}})
+
 - **Name**: On the top center, the name of the card.
 - **RAM** (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">): On the top left (and the bottom right in the case of the interaction cards) the amount of RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) the card needs to be played from the queue  (**executed**).
 - **Memory** (<img src="images/icons/Memory.png" alt="" style="height: 1em; vertical-align: middle;">): On the top right, the amount of Memory (<img src="images/icons/Memory.png" alt="" style="height: 1em; vertical-align: middle;">) required to obtain the card.
@@ -88,7 +92,19 @@ Each card has the following information:
 - **Queue** : The effect the card has when executed from a queue .
 - **Use**: The effect the card has when discarded.
 
-In the case of the interaction cards, the "Queue"  effect is divided into two parts, one for when the card is in its owner's queue  and another for when it is not.
+In the case of the interaction cards:
+
+![card]({{< fullimg "images/interaction.webp" >}})
+
+The "Queue"  effect is divided into two parts, one for when the card is in its owner's queue  and another for when it is not. There is also an additional RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) cost on the bottom right of the card, which is the cost the opponent must pay to execute the card from their queue.
+
+## Icon reference
+
+<object data="./legend.pdf" type="application/pdf" width="700px" height="700px">
+    <embed src="./legend.pdf">
+        <p>This browser does not support PDFs. Please download the PDF to view it: <a href="./legend.pdf">Download PDF</a>.</p>
+    </embed>
+</object>
 
 ### List of cards
 
@@ -155,21 +171,13 @@ The game is designed and balanced for 4 players, for that reason when only 2 pla
 
 More precisely, this are the information for interaction and observer cards in a 2 player game:
 
-| ID | Name | RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) | Memory (<img src="images/icons/Memory.png" alt="" style="height: 1em; vertical-align: middle;">) | Type | Queue  | Use |
-|---:|------|----:|----:|------|-------|-----|
-| 4 | Packet Injection | 8 | 1 | Interaction | **In its owner's queue:** Gain RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) +8 and put it into an opponent’s queue <br>)**Not in its owner's queue:** The owner of this program draws a card | Put an interaction card into an opponent’s queue  |
-| 11 | Trojan Horse | 4 | 3 | Interaction | **In its owner's queue:** Gain RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) +5 and put it into an opponent’s queue <br>)**Not in its owner's queue:** The owner of this card gets 5 control (<img src="images/icons/Control.png" alt="" style="height: 1em; vertical-align: middle;">) from you | Put an interaction card into an opponent’s queue  |
-| 26 | Logic Bomb | 8 | 5 | Interaction | **In its owner's queue:** Gain RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) +7 and put it into an opponent’s queue <br>)**Not in its owner's queue:** While this is in your queue  if a card in your queue  would make you draw one or more cards, the owner of this card draws them instead | Put an interaction card into another player’s queue  |
-| 30 | RAM siphoning | 8 | 6 | Interaction | **In its owner's queue:** Gain RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) +5 and put it into an opponent’s queue <br>)**Not in its owner's queue:** While this card is on a queue , every card in this queue  costs 1 more RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) and every card in its owner’s queue  costs 1 less RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) | Put an interaction card into another player’s queue  |
-| 16 | Voltage Tap | 7 | 3 | Observer | While this card is on the queue , whenever an opponent generates RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) you may generate twice that much RAM (<img src="images/icons/RAM.png" alt="" style="height: 1em; vertical-align: middle;">) | Move a card from a queue  you control one position back |
-| 20 | Packet Sniffer | 7 | 4 | Observer | While this card is on the queue , whenever a card executed by an opponent draws one or more cards you draw 2 cards<br>)Draw a card | Move a card from a queue  you control up to 1 position back |
-| 21 | Import Hook | 7 | 4 | Observer | While this card is on the queue , whenever an opponent imports (<img src="images/icons/Import.png" alt="" style="height: 1em; vertical-align: middle;">) a card you may import (<img src="images/icons/Import.png" alt="" style="height: 1em; vertical-align: middle;">) a card costing at most the same Memory (<img src="images/icons/Memory.png" alt="" style="height: 1em; vertical-align: middle;">) | Move a card from a queue  you control one position back |
-| 23 | System Crash | 3 | 4 | Observer | Discard all cards from all queues , draw 2 cards for every card discarded this way | Put an interaction card into another player’s queue  |
-
-## Icon reference
-
-<embed src="./legend.pdf" type="application/pdf"/>
-
-
-
-
+| ID | Name | Type | RAM | Memory | Queue | Not in owner's queue | Use |
+|---:|------|------|----:|----:|-------|----------------------|-----|
+| 13 | Voltage Tap | Observer | 7 | **2** | While this card is on the queue, whenever a card executed by an opponent generates RAM you may generate that much RAM | – | Put a card from a queue you control in the first position of the queue |
+| 14 | System Crash | Observer | 3 | 4 | Discard all cards from all queues, draw a card for every card discarded this way | – | Put a card from a queue you control in the first position of the queue |
+| 18 | Packet Sniffer | Observer | 7 | 4 | While this card is on the queue, whenever a card executed by an opponent draws one or more cards you draw that many cards<br>Draw a card | – | Put a card from a queue you control in the first position of the queue |
+| 19 | Import Hook | Observer | 7 | 4 | While this card is on the queue, you may import during other players’ turns and whenever an opponent generates Memory you generate that much Memory<br>Draw a card | – | Put a card from a queue you control in the first position of the queue |
+| 6 | Packet Injection | Interaction | 4 (owner's queue) / 4 (other queues) | 2 | Gain RAM +4 and put it into an opponent’s queue | The owner of this program draws a card | Put an interaction card into an opponent’s queue |
+| 9 | Trojan Horse | Interaction | 2 (owner's queue) / 2 (other queues) | 3 | Gain RAM +2 and put it into an opponent’s queue | The owner of this card gets 5 control from you | Put an interaction card into an opponent’s queue |
+| 24 | Logic Bomb | Interaction | 4 (owner's queue) / 6 (other queues) | 5 | Gain RAM +4 and put it into an opponent’s queue | While this is in your queue if a card in your queue would make you draw one or more cards, the owner of this card draws them instead | Put an interaction card into another player’s queue |
+| 25 | RAM siphoning | Interaction | 4 (owner's queue) / 4 (other queues) | 6 | Gain RAM +4 and put it into an opponent’s queue | While this card is on a queue, every card in this queue costs 1 more RAM and every card in its owner’s queue costs 1 less RAM | Put an interaction card into another player’s queue |
